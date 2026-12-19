@@ -1,0 +1,29 @@
+# Compiled class files
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+
+# Build & IDE directories
+target/
+out/
+build/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Python / Virtualenv / Non-PL courses
+.venv/
+__pycache__/
+*.pyc
+analysis/
+TBO/
+
+# OS & Temp files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
