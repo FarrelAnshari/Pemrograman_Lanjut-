@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 /**
- * Entry point awal program Nilai Mahasiswa (base branch sebelum penambahan fitur).
+ * Entry point program Nilai Mahasiswa dengan dukungan input banyak mahasiswa.
  */
 public class Main {
 
@@ -18,16 +18,25 @@ public class Main {
     }
 
     public static void main(String[] args) {
+        NilaiManager manager = new NilaiManager();
         try (Scanner input = new Scanner(System.in)) {
-            System.out.print("Masukkan nama mahasiswa: ");
-            String nama = input.nextLine();
-            double tugas = bacaNilai(input, "Tugas");
-            double uts = bacaNilai(input, "UTS");
-            double uas = bacaNilai(input, "UAS");
+            System.out.print("Masukkan jumlah mahasiswa: ");
+            int jumlah = input.nextInt();
+            input.nextLine();
 
-            Mahasiswa mhs = new Mahasiswa(nama, tugas, uts, uas);
-            System.out.printf("Nama: %s | Nilai Akhir: %.2f | Grade: %s%n",
-                    mhs.getNama(), mhs.hitungNilaiAkhir(), mhs.tentukanGrade());
+            for (int i = 0; i < jumlah; i++) {
+                System.out.println("\n--- Mahasiswa ke-" + (i + 1) + " ---");
+                System.out.print("Nama mahasiswa: ");
+                String nama = input.nextLine();
+                double tugas = bacaNilai(input, "Tugas");
+                double uts = bacaNilai(input, "UTS");
+                double uas = bacaNilai(input, "UAS");
+                input.nextLine();
+
+                manager.tambahMahasiswa(new Mahasiswa(nama, tugas, uts, uas));
+            }
+
+            manager.tampilkanTabelNilai();
         }
     }
 }
