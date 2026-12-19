@@ -37,6 +37,7 @@ public class Main {
             }
 
             manager.tampilkanTabelNilai();
+            manager.tampilkanStatistik();
         }
     }
 }
