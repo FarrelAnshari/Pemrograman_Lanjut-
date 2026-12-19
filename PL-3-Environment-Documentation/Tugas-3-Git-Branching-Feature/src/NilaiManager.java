@@ -1,8 +1,9 @@
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /**
- * Mengelola kumpulan data nilai mahasiswa.
+ * Mengelola kumpulan data nilai mahasiswa beserta statistik kelas dan peringkat.
  */
 public class NilaiManager {
     private final List<Mahasiswa> daftarMahasiswa = new ArrayList<>();
@@ -15,19 +16,61 @@ public class NilaiManager {
         return daftarMahasiswa;
     }
 
+    public double hitungRataRataKelas() {
+        if (daftarMahasiswa.isEmpty()) return 0.0;
+        double total = 0.0;
+        for (Mahasiswa m : daftarMahasiswa) {
+            total += m.hitungNilaiAkhir();
+        }
+        return total / daftarMahasiswa.size();
+    }
+
+    public Mahasiswa getMahasiswaTerbaik() {
+        return daftarMahasiswa.stream()
+                .max(Comparator.comparingDouble(Mahasiswa::hitungNilaiAkhir))
+                .orElse(null);
+    }
+
+    public Mahasiswa getMahasiswaTerendah() {
+        return daftarMahasiswa.stream()
+                .min(Comparator.comparingDouble(Mahasiswa::hitungNilaiAkhir))
+                .orElse(null);
+    }
+
+    public List<Mahasiswa> getRanking() {
+        List<Mahasiswa> sorted = new ArrayList<>(daftarMahasiswa);
+        sorted.sort(Comparator.comparingDouble(Mahasiswa::hitungNilaiAkhir).reversed());
+        return sorted;
+    }
+
     public void tampilkanTabelNilai() {
         if (daftarMahasiswa.isEmpty()) {
             System.out.println("Belum ada data mahasiswa.");
             return;
         }
         System.out.println("\n====================================================");
-        System.out.printf("%-4s %-22s %12s %8s%n", "No", "Nama Mahasiswa", "Nilai Akhir", "Grade");
+        System.out.printf("%-4s %-22s %12s %8s%n", "Rank", "Nama Mahasiswa", "Nilai Akhir", "Grade");
         System.out.println("====================================================");
-        for (int i = 0; i < daftarMahasiswa.size(); i++) {
-            Mahasiswa m = daftarMahasiswa.get(i);
+        List<Mahasiswa> ranking = getRanking();
+        for (int i = 0; i < ranking.size(); i++) {
+            Mahasiswa m = ranking.get(i);
             System.out.printf("%-4d %-22s %12.2f %8s%n",
                     (i + 1), m.getNama(), m.hitungNilaiAkhir(), m.tentukanGrade());
         }
         System.out.println("====================================================");
+    }
+
+    public void tampilkanStatistik() {
+        if (daftarMahasiswa.isEmpty()) return;
+        Mahasiswa terbaik = getMahasiswaTerbaik();
+        Mahasiswa terendah = getMahasiswaTerendah();
+        System.out.println("\n--- Statistik Kelas ---");
+        System.out.printf("Rata-rata Kelas : %.2f%n", hitungRataRataKelas());
+        if (terbaik != null) {
+            System.out.printf("Nilai Tertinggi : %.2f (%s)%n", terbaik.hitungNilaiAkhir(), terbaik.getNama());
+        }
+        if (terendah != null) {
+            System.out.printf("Nilai Terendah  : %.2f (%s)%n", terendah.hitungNilaiAkhir(), terendah.getNama());
+        }
     }
 }
