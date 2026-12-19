@@ -14,6 +14,8 @@ Repositori terstruktur berisi seluruh **Codelab**, **Demo Materi**, **Tugas Prak
 | 6 | [`PL-6-Java-Swing-GUI`](./PL-6-Java-Swing-GUI) | Modul 6: `JPasswordField`, `JTable`, dan `NilaiMahasiswaApp` (CSV) |
 | 7 | [`PL-7-UAP-Sistem-Perpustakaan`](./PL-7-UAP-Sistem-Perpustakaan) | UAP: Aplikasi Sistem Perpustakaan Java Swing (Versi Modular & Prototipe) |
 | 8 | [`PL-8-Latihan-Percobaan`](./PL-8-Latihan-Percobaan) | Latihan & Percobaan (JSON CRUD, Thumbnailator, Metode Simpson, Pillow Python) |
+| 9 | [`PL-9-Flight-Data-Analysis`](./PL-9-Flight-Data-Analysis) | Analisis Data Penerbangan dengan Python (`pandas`, `numpy`, `matplotlib`) |
+| 10 | [`PL-10-TBO`](./PL-10-TBO) | Direktori proyek TBO |
 
 ## Ringkasan Pemenuhan Modul 1–3
 
