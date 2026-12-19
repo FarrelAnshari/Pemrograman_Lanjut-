@@ -1,3 +1,6 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -71,6 +74,21 @@ public class NilaiManager {
         }
         if (terendah != null) {
             System.out.printf("Nilai Terendah  : %.2f (%s)%n", terendah.hitungNilaiAkhir(), terendah.getNama());
+        }
+    }
+
+    public void eksporLaporan(String filePath) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(filePath))) {
+            writer.println("=== LAPORAN NILAI MAHASISWA ===");
+            int rank = 1;
+            for (Mahasiswa m : getRanking()) {
+                writer.printf("%d. %s - Nilai Akhir: %.2f (Grade: %s)%n",
+                        rank++, m.getNama(), m.hitungNilaiAkhir(), m.tentukanGrade());
+            }
+            writer.printf("%nRata-rata Kelas: %.2f%n", hitungRataRataKelas());
+            System.out.println("Laporan berhasil diekspor ke: " + filePath);
+        } catch (IOException e) {
+            System.out.println("Gagal mengekspor laporan: " + e.getMessage());
         }
     }
 }

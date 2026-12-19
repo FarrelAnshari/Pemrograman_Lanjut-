@@ -38,6 +38,7 @@ public class Main {
 
             manager.tampilkanTabelNilai();
             manager.tampilkanStatistik();
+            manager.eksporLaporan("laporan_nilai.txt");
         }
     }
 }
